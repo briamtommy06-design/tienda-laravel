@@ -1,0 +1,54 @@
+/* --- Mega menu --- */
+.site-header { border-bottom: 1px solid #eee; }
+.container { max-width: 1200px; margin: 0 auto; padding: 10px 16px; }
+
+.header-inner { display: flex; align-items: center; gap: 20px; justify-content: space-between; }
+.brand a { font-weight: 600; text-decoration: none; color: #111; }
+
+.mega-nav { flex: 1; }
+.mega-list { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; }
+.mega-item { position: relative; }
+.mega-toplink { text-decoration: none; color: #111; font-weight: 600; padding: 8px 0; display: inline-block; }
+.mega-toplink:hover { color: #d00; }
+
+.mega-panel {
+  display: none;
+  position: absolute;
+  left: 0; right: 0; top: 100%;
+  background: #fff;
+  border-top: 1px solid #eee;
+  box-shadow: 0 14px 32px rgba(0,0,0,.08);
+  padding: 22px 24px;
+  z-index: 1000;
+}
+
+.mega-item:hover .mega-panel { display: block; }
+
+.mega-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(180px, 1fr)) minmax(220px, 260px); /* 4 columnas + promo */
+  gap: 24px;
+}
+
+.mega-col-title {
+  display: inline-block;
+  margin-bottom: 8px;
+  font-weight: 700;
+  text-decoration: none;
+  color: #111;
+}
+
+.mega-col-links { list-style: none; margin: 0; padding: 0; }
+.mega-col-links li { margin: 6px 0; }
+.mega-col-links a { text-decoration: none; color: #444; }
+.mega-col-links a:hover { color: #d00; }
+
+.mega-col.promo img { width: 100%; height: auto; border-radius: 6px; display: block; }
+
+.cart-link a { text-decoration: none; color: #111; }
+
+/* Responsive */
+@media (max-width: 980px) {
+  .mega-grid { grid-template-columns: repeat(2, 1fr); }
+  .mega-col.promo { display: none; }
+}

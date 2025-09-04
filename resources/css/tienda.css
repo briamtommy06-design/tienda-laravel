@@ -1,0 +1,6 @@
+.pill{
+  display:inline-block; padding:6px 10px; border:1px solid #ddd;
+  border-radius:999px; text-decoration:none; color:#333; background:#f7f7f7;
+}
+.pill:hover{ background:#eee; }
+.pill-clear{ border-color:#bbb; background:#fff; }

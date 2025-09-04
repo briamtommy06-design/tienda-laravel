@@ -1,0 +1,64 @@
+# -----------------------------------------
+# Logs / SO
+# -----------------------------------------
+*.log
+.DS_Store
+Thumbs.db
+
+# -----------------------------------------
+# Entornos (¡no subir!)
+# -----------------------------------------
+.env
+.env.*
+!.env.example
+
+# -----------------------------------------
+# IDE / Herramientas
+# -----------------------------------------
+/.fleet
+/.idea
+/.nova
+/.phpunit.cache
+/.vscode
+/.zed
+.phpunit.result.cache
+.phpactor.json
+.php-cs-fixer.cache
+
+# -----------------------------------------
+# Node / PHP vendor
+# -----------------------------------------
+/node_modules
+/vendor
+
+# -----------------------------------------
+# Build / Hot reload / Symlink público
+# -----------------------------------------
+/public/build
+/public/hot
+/public/storage
+
+# -----------------------------------------
+# Storage (ignora todo salvo lo necesario)
+# -----------------------------------------
+storage/*.key
+/storage/pail
+/storage/app/*
+/storage/framework/*
+/storage/logs/*
+!/storage/app/public/
+!/storage/framework/cache/data/
+!/storage/framework/sessions/
+!/storage/framework/views/
+
+# -----------------------------------------
+# Bootstrap cache (ignorar compilados)
+# -----------------------------------------
+/bootstrap/cache/*.php
+!/bootstrap/cache/.gitignore
+
+# -----------------------------------------
+# Homestead (si lo usas)
+# -----------------------------------------
+Homestead.json
+Homestead.yaml
