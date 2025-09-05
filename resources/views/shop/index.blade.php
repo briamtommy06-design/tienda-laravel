@@ -2,6 +2,35 @@
 @section('title','Productos')
 
 @section('content')
+  {{-- Breadcrumbs --}}
+  <style>
+.breadcrumb{
+  padding:0; margin:0 0 1rem; list-style:none;
+  display:flex; flex-wrap:wrap; gap:.5rem; align-items:center;
+}
+.breadcrumb li{ display:flex; align-items:center; }
+.breadcrumb li + li::before{
+  content:"›"; padding:0 .5rem; color:#6c757d;
+}
+.breadcrumb a{ text-decoration:none; }
+</style>
+
+  @if(!empty($breadcrumbs))
+    <nav aria-label="breadcrumb" class="mb-3">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{{ route('home') }}">Inicio</a></li>
+        @foreach($breadcrumbs as $b)
+          @if(!empty($b['url']))
+            <li class="breadcrumb-item"><a href="{{ $b['url'] }}">{{ $b['label'] }}</a></li>
+          @else
+            <li class="breadcrumb-item active" aria-current="page">{{ $b['label'] }}</li>
+          @endif
+        @endforeach
+      </ol>
+    </nav>
+  @endif
+
+
 @php
   // Parámetros de filtros (uno solo)
   $q           = request('q');

@@ -27,16 +27,16 @@ use App\Http\Controllers\Admin\{
 // routes/web.php
 
 
-Route::get('/categoria/{slug_full}', [CategoriaController::class, 'mostrar'])
-    ->where('slug_full', '.*')
-    ->name('categoria.mostrar');
 
 // ----- Rutas públicas -----
 Route::get('/checkout', [CheckoutController::class, 'form'])->name('checkout.form');
 Route::post('/checkout', [CheckoutController::class, 'crearPedido'])->name('checkout.crear');
 Route::get('/pedido/{codigo}', [CheckoutController::class, 'ok'])->name('pedido.ok');
+// Route::get('/categoria/{slug}', [CategoriaController::class, 'mostrar'])->name('categoria.mostrar');
+Route::get('/categoria/{slug_full}', [CategoriaController::class, 'mostrar'])
+    ->where('slug_full', '.*')
+    ->name('categoria.mostrar');
 
-Route::get('/categoria/{slug}', [CategoriaController::class, 'mostrar'])->name('categoria.mostrar');
 Route::get('/', [CatalogoController::class, 'index'])->name('home');
 Route::get('/producto/{slug}', [ProductoController::class, 'mostrar'])->name('producto.mostrar');
 

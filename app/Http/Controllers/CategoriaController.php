@@ -34,7 +34,18 @@ class CategoriaController extends Controller
 
     public function mostrar(string $slug_full, Request $request)
     {
-        $categoria = \App\Models\Categoria::where('slug_full', $slug_full)->firstOrFail();
+      
+        $categoria = \App\Models\Categoria::where('slug_full', $slug_full)->firstOrFail();       // Breadcrumbs (usando ->ancestors ya existente en tu modelo)
+        $breadcrumbs = [];
+                foreach ($categoria->ancestors as $anc) {
+            $breadcrumbs[] = [
+                'label' => $anc->nombre,
+                'url'   => route('categoria.mostrar', $anc->slug_full),
+            ];
+        }
+        // actual (último, sin enlace)
+        $breadcrumbs[] = ['label' => $categoria->nombre, 'url' => null];
+
 
         // ✅ IDs de la categoría y TODAS sus hijas (cualquier nivel)
         $ids = [$categoria->id];
@@ -92,8 +103,9 @@ class CategoriaController extends Controller
         $maxPrecio = (float) ((clone $varBase)->max('precio') ?? 0);
 
         // Reusamos tu vista de listado
-        return view('shop.index', compact('productos','colores','tallas','minPrecio','maxPrecio'))
-            ->with('categoria', $slug_full)                 // para marcar el select
+        // return view('shop.index', compact('productos','colores','tallas','minPrecio','maxPrecio'))
+           return view('shop.index', compact('productos','colores','tallas','minPrecio','maxPrecio','breadcrumbs','categoria'))
+             ->with('categoria', $slug_full)                 // para marcar el select
             ->with('categorias', collect([$categoria])); // opcional: solo mostrar la actual
     }
 

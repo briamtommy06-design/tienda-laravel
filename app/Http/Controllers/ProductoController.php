@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Producto;
+use App\Models\Categoria;
 
 class ProductoController extends Controller
 {
@@ -15,6 +16,31 @@ class ProductoController extends Controller
 
         $precioMinimo = optional($producto->variantes->sortBy('precio')->first())->precio;
 
-        return view('shop.producto', compact('producto','precioMinimo'));
+        // ------ Breadcrumbs ------
+        $breadcrumbs = [];
+        $breadcrumbs[] = ['label' => 'Inicio', 'url' => url('/')];
+
+        if ($producto->categoria_id) {
+            $cat = Categoria::find($producto->categoria_id);
+            if ($cat) {
+                // ancestros
+                foreach ($cat->ancestors as $anc) {
+                    $breadcrumbs[] = [
+                        'label' => $anc->nombre,
+                        'url'   => route('categoria.mostrar', $anc->slug_full),
+                    ];
+                }
+                // categoría actual
+                $breadcrumbs[] = [
+                    'label' => $cat->nombre,
+                    'url'   => route('categoria.mostrar', $cat->slug_full),
+                ];
+            }
+        }
+
+        // último: el producto, sin enlace
+        $breadcrumbs[] = ['label' => $producto->nombre, 'url' => null];
+
+        return view('shop.producto', compact('producto','precioMinimo','breadcrumbs'));
     }
 }

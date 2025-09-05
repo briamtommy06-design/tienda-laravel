@@ -124,6 +124,17 @@
   @if(session('ok'))    <div class="flash-ok">{{ session('ok') }}</div> @endif
   @if(session('error')) <div class="flash-error">{{ session('error') }}</div> @endif
 
+  {{-- Si la vista define su propio breadcrumb, úsalo; si no, deja el del menú --}}
+@if (View::hasSection('breadcrumbs'))
+  <div style="padding:16px;">
+    @yield('breadcrumbs')
+  </div>
+@else
+  {{-- aquí podrías incluir el breadcrumb del menú de categorías si tienes un partial --}}
+  {{-- @include('partials.breadcrumb-categorias') --}}
+@endif
+
+
   <main style="padding:16px;">
     @yield('content')
   </main>

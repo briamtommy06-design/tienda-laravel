@@ -4,6 +4,29 @@
 
 @section('content')
 
+<style>
+.breadcrumb{padding:0;margin:0 0 1rem;list-style:none;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.breadcrumb li{display:flex;align-items:center}
+.breadcrumb li + li::before{content:"›";padding:0 .5rem;color:#6c757d}
+.breadcrumb a{text-decoration:none}
+</style>
+
+@section('breadcrumbs')
+  @if(!empty($breadcrumbs))
+    <nav aria-label="breadcrumb" class="mb-3">
+      <ol class="breadcrumb">
+        @foreach($breadcrumbs as $b)
+          @if(!empty($b['url']))
+            <li class="breadcrumb-item"><a href="{{ $b['url'] }}">{{ $b['label'] }}</a></li>
+          @else
+            <li class="breadcrumb-item active" aria-current="page">{{ $b['label'] }}</li>
+          @endif
+        @endforeach
+      </ol>
+    </nav>
+  @endif
+@endsection
+
 
 @if(session('ok'))
   <div style="background:#e6ffed;border:1px solid #b3f0c0;padding:8px;margin-bottom:10px;">
